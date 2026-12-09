@@ -1,0 +1,72 @@
+name: Feature request
+description: Propose a new feature or a change to existing behaviour.
+title: "[Feature]: <component>: <short description of the capability>"
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the **problem first**, then the solution. A request like **"add X"** or **"make it better"** without a use case will be returned for more information.
+        Bugs (existing behaviour that is wrong) go in a **Bug report**, not here.
+
+        One feature per request. Remove personal and customer-confidential data.
+
+        > **Note:** Feature requests are welcome and will be considered, but not every request will be adopted. Decisions depend on the plugin roadmap, scope and available resources.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are users trying to do, and why can't they do it today? Who is affected (role, customer, number of users)?
+      placeholder: As a <role>, I need to <goal> so that <reason>. Today I have to ...
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How it should work, from the user's point of view. Include settings, permissions and where it appears in the UI or API.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Concrete, testable conditions that tell us the feature is done.
+      placeholder: |
+        - Given <precondition>, when <action>, then <result>.
+        - A teacher without capability X does not see ...
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and workarounds
+      description: Other approaches considered, and how the problem is handled today.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Moodle version and plugin version this is needed for.
+      value: |
+        - Moodle version:
+        - Plugin version:
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Impact
+      options:
+        - Blocks a customer rollout
+        - Significant workaround needed
+        - Nice to have
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Mockups, examples or references
+      description: Screenshots, sketches, links to similar features, or API examples (request and response shape).
+  - type: checkboxes
+    id: acknowledge
+    attributes:
+      label: Acknowledgement
+      options:
+        - label: I understand this request will be considered, but it may not be adopted.
+          required: true

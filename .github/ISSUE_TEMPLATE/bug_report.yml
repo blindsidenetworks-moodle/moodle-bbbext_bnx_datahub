@@ -1,0 +1,80 @@
+name: Bug report
+description: Report a reproducible problem with this plugin.
+title: "[Bug]: <component>: <specific faulty behaviour>"
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please follow the Moodle bug reporting guidelines.
+
+        Statements like **"this does not work"** or **"the results are the same"** are not bug reports and will be returned for more information.
+        Each report must let someone who has never seen the problem reproduce it: **steps to reproduce, expected result and actual result**.
+        Screenshots or a screen recording help, but they do not replace the written steps.
+
+        One issue per report. Remove passwords, tokens and personal data before submitting.
+
+        > **Thank you for reporting.** Before a fix is merged, **the submitter is required to test and validate the patch** in their environment once it is ready. A fix that has not been validated by the submitter will not be merged.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Moodle version and build (Site administration > Notifications), plugin version, PHP, database, browser and OS.
+      value: |
+        - Moodle version/build:
+        - Plugin version:
+        - PHP version:
+        - Database and version:
+        - Browser and OS:
+        - Reproducible on a clean install (no other plugins): Yes / No
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Numbered, exact and complete, starting from a known state. Include the role used, settings changed and data entered.
+      placeholder: |
+        1. Log in as admin.
+        2. Create a course "Test" and add ...
+        3. Log in as student1 (Student role).
+        4. Click ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: What should happen, according to the documentation, the specification or earlier behaviour.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: What actually happens. Copy error messages exactly, as text.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Debugging output and logs
+      description: Enable debugging (Site administration > Development > Debugging > DEVELOPER) and paste the full error and stack trace, plus relevant PHP/web server log lines or browser console output.
+      render: shell
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots or screen recording
+      description: Drag and drop files here.
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional information
+      description: Frequency (always or intermittent), regression (last version where it worked), affected users or roles, known workaround.
+  - type: checkboxes
+    id: validation
+    attributes:
+      label: Patch validation
+      options:
+        - label: I will test and validate the patch once it is ready. I understand this is required before the fix is merged.
+          required: true
